@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PageDiet — put heavy web pages on a diet</title>
+<meta name="description" content="A Chrome extension that makes heavy web pages light for slow connections and cheap phones, with a before/after receipt.">
+<style>
+:root{--ink:#241400;--sun:#ffc928;--coral:#ff5a3c;--teal:#12b5a6;--violet:#6a4cff;--sky:#38b6ff;--paper:#fff3c4}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#ffe27a 0%,#ffb347 55%,#ff8a5c 100%);min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px}
+nav{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.dot{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--ink) 0 50%,var(--sun) 0);border:3px solid var(--ink)}
+nav a{margin-left:auto;background:var(--ink);color:var(--sun);padding:9px 16px;border-radius:99px;text-decoration:none;font-size:14px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:26px 0 10px;max-width:640px}
+h1 em{font-style:normal;color:var(--coral)}
+.lead{font-size:20px;max-width:520px;margin:0 0 20px}
+.stage{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:end}
+@media(max-width:820px){.stage{grid-template-columns:1fr}}
+.scene{height:400px;padding-bottom:70px;margin-bottom:30px;perspective:1100px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.floor{position:absolute;bottom:8px;left:4%;right:4%;height:70px;background:radial-gradient(ellipse at center,rgba(36,20,0,.35),transparent 70%);filter:blur(6px)}
+.stack{position:relative;width:150px;height:0;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-38deg);margin:0 36px;transition:.5s}
+.box{position:absolute;left:0;width:150px;transform-style:preserve-3d;transition:height .7s cubic-bezier(.3,1.4,.5,1),bottom .7s cubic-bezier(.3,1.4,.5,1)}
+.face{position:absolute;inset:auto;width:150px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35);overflow:hidden}
+.f{height:100%;width:150px;transform:translateZ(75px)}
+.r{height:100%;width:150px;transform:rotateY(90deg) translateZ(75px);filter:brightness(.78)}
+.t{height:150px;transform:rotateX(90deg) translateZ(0);filter:brightness(1.18);top:-0px}
+.cap{position:absolute;bottom:-34px;left:0;width:150px;text-align:center;font-weight:800;transform:translateZ(75px)}
+.cap b{display:block;font-size:22px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 18px;box-shadow:0 6px 0 var(--ink);align-self:center}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.seg button{font:inherit;font-weight:800;padding:10px 0;border:3px solid var(--ink);background:#fff;border-radius:12px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--sun)}
+.big{font-size:44px;font-weight:900;color:var(--teal);line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
+@media(max-width:820px){.facts{grid-template-columns:1fr}}
+.facts div{background:#fff8dc;border:3px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 5px 0 var(--ink)}
+.facts b{font-size:30px;display:block}
+small{opacity:.8}
+footer{padding:10px 0 40px;font-size:13px}
+a{color:inherit}
+</style></head><body><div class="wrap">
+<nav><span class="dot"></span>PageDiet<a href="https://github.com/shahriarsharif406/pagediet">GitHub</a></nav>
+<h1>Put heavy web pages on a <em>diet.</em></h1>
+<p class="lead">A Chrome extension that trims trackers, ad scripts, autoplay video and unseen images, then shows you the receipt: what the page weighed before, and after.</p>
+<div class="stage">
+  <div class="panel">
+    <b>Pick a diet</b>
+    <div class="seg" id="seg"><button data-l="off" class="on">Off</button><button data-l="light">Light</button><button data-l="standard">Standard</button><button data-l="max">Max</button></div>
+    <div class="big" id="kb">6.8 MB</div><div id="sub">full page</div>
+    <div class="legend" id="legend"></div>
+    <small id="src">Measured with PageDiet on a local heavy test page (8 images, trackers, ads, autoplay video). Real sites vary.</small>
+  </div>
+  <div class="scene" id="scene"><div class="floor"></div><div class="stack" id="stack"></div></div>
+</div>
+<div class="facts">
+  <div><b>2,362 KB</b>median mobile page in 2025, up from 845 KB in 2015 <small>(HTTP Archive Web Almanac)</small></div>
+  <div><b>3.4 billion</b>people still don't use mobile internet <small>(GSMA, 2025)</small></div>
+  <div><b>0 servers</b>everything runs inside your browser. Nothing is uploaded.</div>
+</div>
+<footer>Built for the Silicon Valley Buildathon. Open source, MIT license. PageDiet may break some sites: use “Show full page” on the page pill, or switch the site to Off.</footer>
+</div>
+<script>
+const DATA={off:{image:5670,script:693,media:488,frame:49,other:21},light:{image:5670,script:449,media:488,frame:49,other:21},standard:{image:5670,script:59,media:0,frame:0,other:21},max:{image:0,script:59,media:0,frame:0,other:21}};
+const COL={image:"#ff5a3c",script:"#6a4cff",media:"#12b5a6",frame:"#38b6ff",other:"#ffc928"};
+const NAME={image:"Images",script:"Scripts",media:"Video",frame:"Ad frames",other:"HTML + CSS"};
+const stack=document.getElementById("stack"),legend=document.getElementById("legend");
+const H=235/6922;
+function fmt(k){return k>=1024?(k/1024).toFixed(1)+" MB":k+" KB"}
+function build(){stack.innerHTML="";Object.keys(COL).forEach(k=>{const b=document.createElement("div");b.className="box";b.id="b-"+k;b.innerHTML=`<div class="face f" style="background:${COL[k]}"><span></span></div><div class="face r" style="background:${COL[k]}"></div>`;stack.appendChild(b)});
+ const c=document.createElement("div");c.className="cap";c.id="cap";c.innerHTML="<b></b>";stack.appendChild(c);
+ legend.innerHTML=Object.keys(COL).map(k=>`<span><i style="background:${COL[k]}"></i>${NAME[k]}</span>`).join("")}
+function show(l){const d=DATA[l];let y=0;Object.keys(COL).forEach(k=>{const h=Math.max(d[k]*H,d[k]?6:0);const b=document.getElementById("b-"+k);b.style.height=h+"px";b.style.bottom=y+"px";b.querySelector("span").textContent=h>18?NAME[k]:"";y+=h});
+ const tot=Object.values(d).reduce((a,b)=>a+b,0);document.getElementById("kb").textContent=fmt(tot);
+ document.getElementById("sub").textContent=l==="off"?"full page":`${Math.round((1-tot/6922)*100)}% lighter than the full page`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.l===l))}
+build();show("off");
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>show(b.dataset.l));
+</script></body></html>
