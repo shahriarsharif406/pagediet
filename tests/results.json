@@ -1,0 +1,80 @@
+{
+ "off": {
+  "bytype": {
+   "main_frame": 1,
+   "stylesheet": 20,
+   "script": 693,
+   "image": 5670,
+   "sub_frame": 49,
+   "media": 488
+  },
+  "kb": 6922,
+  "req": 16,
+  "blocked": 0,
+  "title": "Heavy News (app ran)",
+  "text_ok": true,
+  "click_ok": true,
+  "video_paused": true
+ },
+ "light": {
+  "bytype": {
+   "main_frame": 1,
+   "stylesheet": 20,
+   "script": 449,
+   "image": 5670,
+   "sub_frame": 49,
+   "media": 488
+  },
+  "kb": 6678,
+  "req": 15,
+  "blocked": 2,
+  "title": "Heavy News (app ran)",
+  "text_ok": true,
+  "click_ok": true,
+  "video_paused": true
+ },
+ "standard": {
+  "bytype": {
+   "main_frame": 1,
+   "stylesheet": 20,
+   "script": 59,
+   "image": 5670
+  },
+  "kb": 5750,
+  "req": 12,
+  "blocked": 4,
+  "title": "Heavy News (app ran)",
+  "text_ok": true,
+  "click_ok": true,
+  "video_paused": true
+ },
+ "max": {
+  "bytype": {
+   "main_frame": 1,
+   "stylesheet": 20,
+   "script": 59
+  },
+  "kb": 80,
+  "req": 3,
+  "blocked": 14,
+  "title": "Heavy News (app ran)",
+  "text_ok": true,
+  "click_ok": true,
+  "video_paused": true,
+  "kb_after_scroll": 788,
+  "dbg": [
+   [
+    "1",
+    "data:image/gif;base6",
+    -7209
+   ],
+   [
+    "1",
+    "data:image/gif;base6",
+    -6109
+   ]
+  ],
+  "sh": 9067,
+  "imgs_loaded": 8
+ }
+}
