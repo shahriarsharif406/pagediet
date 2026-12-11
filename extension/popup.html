@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head><body>
+<header><div class="logo"></div><b>PageDiet</b><span id="host"></span></header>
+<div id="unsupported" hidden>Open a website (http/https) to use PageDiet.</div>
+<main id="main">
+  <label>Diet for this site</label>
+  <div class="seg" id="levels">
+    <button data-l="off">Off</button><button data-l="light">Light</button>
+    <button data-l="standard">Standard</button><button data-l="max">Max</button>
+  </div>
+  <p id="lvlhelp"></p>
+  <button id="measure" class="cta">Weigh this page: before vs after</button>
+  <div id="receipt" hidden>
+    <div class="rows">
+      <div class="col"><small>BEFORE</small><b id="b-kb"></b><span id="b-n"></span><span id="b-t"></span></div>
+      <div class="arrow">→</div>
+      <div class="col good"><small>AFTER</small><b id="a-kb"></b><span id="a-n"></span><span id="a-t"></span></div>
+    </div>
+    <div id="saved"></div>
+    <div id="verdict"><span>Page still works?</span><button data-v="ok">Yes</button><button data-v="broken">Broke</button></div>
+    <small id="note"></small>
+  </div>
+  <div id="live"></div>
+  <div class="foot"><label>Default <select id="def"><option value="auto">Auto (slow network only)</option><option value="off">Off</option><option value="light">Light</option><option value="standard">Standard</option><option value="max">Max</option></select></label></div>
+</main><script src="popup.js"></script></body></html>
